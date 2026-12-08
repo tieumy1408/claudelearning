@@ -1,0 +1,7 @@
+Apple Secrets — third-party assets and tools
+
+Fonts: Caveat Bold / Medium, by The Caveat Project Authors (github.com/googlefonts/caveat), SIL Open Font License 1.1 (fonts/OFL-caveat.txt).
+Voice: synthesized with Kokoro-82M (voice af_heart) via kokoro-onnx, Apache License 2.0. Checked with faster-whisper (MIT).
+Music and sound: all synthesized in code (core/audio/pluck.py physical models: nylon guitar, upright bass, kalimba; core/audio/sfx.py foley). No samples.
+Drawing engine: adapted from the Tablet Sketch Explainer style of lemo-opuscar (github.com/lemomo-ai/lemo-opuscar), under that repository's licence (see its LICENSE).
+Facts: apples are mostly green before ripening; a crosswise cut shows five seed chambers in a star; an apple is roughly a quarter air by volume, so it floats; each seed can grow into a new tree.

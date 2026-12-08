@@ -1,0 +1,13 @@
+# claudelearning
+
+Nơi thử nghiệm các repo thú vị bằng Claude Code (chạy trên cloud, không cần mở máy tính).
+
+Mỗi repo được thử có một thư mục riêng trong `experiments/`:
+
+- ghi chú: repo đó làm gì, đã thử gì, kết quả ra sao;
+- sản phẩm làm ra (video, ảnh…) và mã nguồn của riêng mình;
+- không chép code của repo gốc, chỉ ghi link.
+
+| Thử nghiệm | Repo gốc | Kết quả |
+|---|---|---|
+| [lemo-opuscar: phim "Apple Secrets"](experiments/lemo-opuscar/) | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Phim 44 giây, phong cách Tablet Sketch, dạy trẻ về quả táo |

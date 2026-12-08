@@ -1,0 +1,10 @@
+[
+ {"id": "v01", "text": "What's inside an apple?", "voice": "af_heart", "speed": 0.76},
+ {"id": "v02", "text": "Let's draw one and find out. A round shape, a little stem, and a leaf.", "voice": "af_heart", "speed": 0.8},
+ {"id": "v03", "text": "Apples start out green. In the sun, they turn yellow, then red.", "voice": "af_heart", "speed": 0.78},
+ {"id": "v04", "text": "Now, let's cut it across the middle.", "voice": "af_heart", "speed": 0.78},
+ {"id": "v05", "text": "Look! The seeds make a star, with five points.", "voice": "af_heart", "speed": 0.76},
+ {"id": "v06", "text": "An apple is about one quarter air. That's why it floats!", "voice": "af_heart", "speed": 0.8},
+ {"id": "v07", "text": "And each little seed can grow a whole new apple tree.", "voice": "af_heart", "speed": 0.78},
+ {"id": "v08", "text": "Apple secrets!", "voice": "af_heart", "speed": 0.78}
+]
