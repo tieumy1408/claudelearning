@@ -1,0 +1,10 @@
+Dinosaur Days — Vietnamese / English vocabulary cut: third-party assets and tools
+
+Fonts: Caveat Bold / Medium, by The Caveat Project Authors (github.com/googlefonts/caveat), SIL Open Font License 1.1 (fonts/OFL-caveat.txt).
+       Patrick Hand, by Patrick Wagesreiter, SIL Open Font License 1.1 (fonts/OFL-patrickhand.txt): Vietnamese text.
+English voice: synthesized with Kokoro-82M (voice af_heart) via kokoro-onnx, Apache License 2.0.
+Vietnamese voice: Microsoft Edge neural voice vi-VN-HoaiMyNeural via edge-tts (MIT); Microsoft's online speech service.
+   Check Microsoft's terms before commercial use.
+Voice checks: faster-whisper (MIT), Whisper models base.en / medium.
+Music and sound: all synthesized in code (core/audio/pluck.py physical models: nylon guitar, upright bass, kalimba; core/audio/sfx.py foley). No samples.
+Drawing engine: adapted from the Tablet Sketch Explainer style of lemo-opuscar (github.com/lemomo-ai/lemo-opuscar), under that repository's licence (see its LICENSE).

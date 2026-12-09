@@ -1,0 +1,11 @@
+[
+ {"id": "e01", "text": "Who lived here, long ago?", "voice": "af_heart", "speed": 0.8},
+ {"id": "e02", "text": "Egg.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e03", "text": "Dinosaur.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e04", "text": "Neck.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e05", "text": "Tail.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e06", "text": "Volcano.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e07", "text": "Footprint.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e08", "text": "Bone.", "voice": "af_heart", "speed": 0.75},
+ {"id": "e09", "text": "Dinosaur days!", "voice": "af_heart", "speed": 0.8}
+]

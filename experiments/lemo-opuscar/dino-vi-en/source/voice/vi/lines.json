@@ -1,0 +1,21 @@
+[
+ {"id": "n01", "text": "Ngày xưa xưa lắm, ai đã sống ở đây nhỉ?"},
+ {"id": "n02", "text": "Mọi chuyện bắt đầu từ một quả trứng."},
+ {"id": "n03", "text": "Ơ kìa, quả trứng nứt ra rồi!"},
+ {"id": "n04", "text": "Đó là một chú khủng long cổ dài!"},
+ {"id": "n05", "text": "Chú có cái cổ thật dài, để với tới lá trên cây cao."},
+ {"id": "n06", "text": "Và một cái đuôi dài, giúp chú giữ thăng bằng."},
+ {"id": "n07", "text": "Thời đó có rất nhiều núi lửa."},
+ {"id": "n08", "text": "Dấu chân khủng long to lắm, bé có thể ngồi vừa bên trong!"},
+ {"id": "n09", "text": "Ngày nay, mình chỉ còn tìm thấy xương khủng long trong lòng đất."},
+ {"id": "n10", "text": "Thời của khủng long!"},
+ {"id": "n11", "text": "Cùng nhắc lại từ mới nhé!"},
+ {"id": "n12", "text": "Giỏi lắm!"},
+ {"id": "m02", "text": "quả trứng", "rate": "-30%"},
+ {"id": "m03", "text": "khủng long", "rate": "-30%"},
+ {"id": "m04", "text": "cái cổ", "rate": "-30%"},
+ {"id": "m05", "text": "cái đuôi", "rate": "-30%"},
+ {"id": "m06", "text": "núi lửa", "rate": "-30%"},
+ {"id": "m07", "text": "dấu chân", "rate": "-30%"},
+ {"id": "m08", "text": "khúc xương", "rate": "-30%"}
+]
