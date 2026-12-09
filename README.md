@@ -11,3 +11,4 @@ Mỗi repo được thử có một thư mục riêng trong `experiments/`:
 | Thử nghiệm | Repo gốc | Kết quả |
 |---|---|---|
 | [lemo-opuscar: phim "Apple Secrets"](experiments/lemo-opuscar/) | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Phim 44 giây, phong cách Tablet Sketch, dạy trẻ về quả táo |
+| [lemo-opuscar: bản song ngữ học từ vựng](experiments/lemo-opuscar/vocab-vi-en/) | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Phim 1:39, kể bằng tiếng Việt, từ khóa tiếng Anh, phần ôn 9 từ cuối phim |

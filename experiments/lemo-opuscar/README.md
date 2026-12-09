@@ -22,6 +22,8 @@ Nội dung phim (dành cho trẻ 4–8 tuổi):
 6. Mỗi hạt có thể mọc thành **một cây táo mới**.
 7. Thu nhỏ ra toàn trang, viết tiêu đề *Apple Secrets* cuối cùng.
 
+> 🇻🇳🇬🇧 **Bản song ngữ để học từ vựng:** [vocab-vi-en/](vocab-vi-en/): kể bằng tiếng Việt, từ khóa tiếng Anh, phần ôn từ ở cuối.
+
 ## Mã nguồn (thư mục `source/`)
 
 | File | Vai trò |

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "e01",
+  "text": "What's inside an apple?",
+  "voice": "af_heart",
+  "speed": 0.8
+ },
+ {
+  "id": "e02",
+  "text": "Apple.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e03",
+  "text": "Leaf.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e04",
+  "text": "Green.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e05",
+  "text": "Yellow.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e06",
+  "text": "Red.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e07",
+  "text": "Star!",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e08",
+  "text": "Water.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e09",
+  "text": "Seed.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e10",
+  "text": "Tree.",
+  "voice": "af_heart",
+  "speed": 0.72
+ },
+ {
+  "id": "e11",
+  "text": "Apple secrets!",
+  "voice": "af_heart",
+  "speed": 0.8
+ }
+]
