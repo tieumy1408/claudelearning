@@ -38,6 +38,8 @@ function drawSubs(t) {
 out = src[:a] + page.split('\n') + src[b:c] + subs.split('\n') + src[d:]
 html = '\n'.join(out)
 rep = [
+    ('if (fa) { const al = fa * (0.86 + 0.14 * (1 - g * 0.8)); r *= 1 - al + al * fd[j] / 255; gg *= 1 - al + al * fd[j + 1] / 255; bb *= 1 - al + al * fd[j + 2] / 255; }', 'if (fa) { const al = fa * (0.86 + 0.14 * (1 - g * 0.8)); r *= 1 - al + al * fd[j] / 255; gg *= 1 - al + al * fd[j + 1] / 255; bb *= 1 - al + al * fd[j + 2] / 255;\n        const lm = 0.3 * r + 0.55 * gg + 0.15 * bb, sb = 1 + 0.38 * al, lf = 1 + 0.06 * al; r = clamp((lm + (r - lm) * sb) * lf); gg = clamp((lm + (gg - lm) * sb) * lf); bb = clamp((lm + (bb - lm) * sb) * lf); }'),
+    ('  buildPage();\n  NIBS', '  buildPage(); EL.sort((a, b) => a.t0 - b.t0);   // the page is written out of order (the sky last); draw in time order\n  NIBS'),
     ('<title>From Cherry to Cup</title>', '<title>Dinosaur Days</title>'),
     ("@font-face{font-family:ZH;src:url(fonts/LongCang-subset.ttf);font-display:block}\n", ''),
     ("@font-face{font-family:WK;src:url(fonts/LXGWWenKai-subset.ttf);font-display:block}\n", ''),

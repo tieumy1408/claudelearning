@@ -37,6 +37,16 @@ Phim thứ hai theo cùng cách học với [phim quả táo](../vocab-vi-en/). 
 - **Sửa cắt từ tiếng Anh:** "Footprint" có khoảng lặng sau "Okay." ngắn hơn các từ khác, nên `tools/words.py` dùng ngưỡng im lặng tính theo độ to của từng đoạn thay vì một con số cố định.
 - **Font:** bổ sung chữ `ư` và `ơ` không dấu vào Patrick Hand (cần cho "xương").
 
+## Màu tươi hơn (bản 2)
+
+Bản đầu bị nhạt vì engine nhân màu tô với nền giấy màu kem. Bản 2 đổi như sau:
+
+- **Bảng màu mới:** khủng long xanh lá tươi, bụng vàng, trứng chấm xanh dương và hồng, núi lửa nâu cam, dung nham đỏ cam.
+- **Thêm cảnh:** bầu trời xanh nhạt, mặt trời vàng, lớp đất màu cát dưới mặt đất.
+- **Tăng độ bão hòa** chỉ cho các mảng màu (`tools/assemble.py`). Nét chì và nền giấy giữ nguyên.
+- **Giữ màu sạch trên nền trời:** ngay trước khi tô một hình, xóa màu trời ở đúng vùng sẽ tô (`OCC` chỉ trên lớp màu), để màu khủng long và quả trứng không bị pha xanh. Xóa sát thời điểm tô nên không lộ bóng hình trước khi vẽ.
+- **Camera luôn nằm trong trang vẽ**, để không thấy mép bầu trời.
+
 ## Mã nguồn (thư mục `source/`)
 
 Cấu trúc giống [phim quả táo](../vocab-vi-en/): `page.js` (hình vẽ, camera, phần ôn), `tools/cues.py` (dòng thời gian), `mix.py` (nhạc tổng hợp, tiếng trứng nứt, tiếng núi lửa), `build.sh` (một lệnh chạy cả quy trình). Đặt thư mục vào `films/dino-vocab/` của repo lemo-opuscar rồi chạy `sh films/dino-vocab/build.sh`.

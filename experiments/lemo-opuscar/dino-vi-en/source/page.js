@@ -2,6 +2,7 @@
 // One sheet: a question top-left, then the land (ground, a tall tree, a volcano), an egg that cracks, a long-neck
 // dinosaur built body → neck → tail, the volcano coloured and smoking, a footprint with a child sitting in it,
 // a bone under the ground, and the title written last, bottom-right. All shapes are drawn for this film (original design).
+Object.assign(C, { leaf: '#4fbf4a', leafDk: '#2f9a3e', stem: '#b5773d', red: '#ff3b2f', orange: '#ff8a1c', mustard: '#ffcc33', coral: '#f0603a' });
 const CUE = {}; let VOC = null, CAM = [], DYN = [], SFX = [];
 
 // times in this file are film seconds; TM is the identity (voice/cues.json tmap), kept to match the engine patch
@@ -61,8 +62,13 @@ function buildPage() {
   const cano = []; for (let i = 0; i <= 70; i++) { const a = i / 70 * TAU, r = 1 + 0.08 * Math.sin(a * 8) + 0.03 * Math.sin(a * 3); cano.push([TX + Math.cos(a) * 150 * r, 250 + Math.sin(a) * 108 * r]); }
   OCC(cano, 5.2);
   PEN(cano, { w: 2.5, ta: 0.04, tb: 0.06, wob: 0.6 }, 5.2, 0.5);
-  BLOB(cano, '#9fbf6e', { dx: 8, dy: 6, a: 0.9, ang: -0.7, sp: 13 }, 5.75, 0.3);
+  BLOB(cano, '#5cc43f', { dx: 8, dy: 6, a: 0.95, ang: -0.7, sp: 13 }, 5.75, 0.3);
   BLOB(trunk, C.stem, { dx: 5, dy: 4, a: 0.88, cuts: [cano], ang: 0.9, sp: 7 }, 6.08, 0.12);
+  // a pale sky behind everything above the ground, and a sun
+  const SX = 1110, SY = 125;
+  circleStroke(SX, SY, 46, { w: 2.4, wob: 0.3 }, 6.5, 0.18);
+  BLOB(ell(SX, SY, 46, 46, 0, 0, TAU, 30), '#ffd23a', { dx: 4, dy: 4, a: 0.97, ang: -0.6, sp: 9 }, 6.68, 0.15);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + 0.2; PEN([[SX + Math.cos(a) * 62, SY + Math.sin(a) * 62], [SX + Math.cos(a) * 86, SY + Math.sin(a) * 86]], { layer: 'coral', w: 3.2, ta: 0.1, tb: 0.2 }, 6.84 + k * 0.025, 0.025); }
   // the volcano (outline now, colour when the narration gets there)
   const volc = [[1590, GY], [1650, 620], [1700, 470], [1722, 452], [1750, 462], [1778, 450], [1800, 468], [1850, 610], [1915, GY]];
   PEN(volc, { w: 2.7, ta: 0.04, tb: 0.05, wob: 0.5 }, 6.2, 0.5);
@@ -72,9 +78,9 @@ function buildPage() {
   CUE.egg = [EX, EY];
   PEN(ell(EX, EY + 6, 90, 112, 0, 1, 1 + TAU, 40), { layer: 'light', w: 1.3, p: 0.5 }, 7.35, 0.12);
   PEN(egg.slice(8).concat(egg.slice(1, 11)), { w: 2.9, ta: 0.04, tb: 0.06, wob: 0.5 }, 7.55, 0.75);
-  BLOB(egg, '#f3e6c4', { dx: 7, dy: 6, a: 0.92, holes: [ell(EX - 30, EY - 45, 14, 8, -0.7, 0, TAU, 16)], ang: -0.6, sp: 11 }, 8.4, 0.4);
+  OCC(egg.map(([x, y]) => [x + 7, y + 6]), 8.4, []); BLOB(egg, '#fff1c9', { dx: 7, dy: 6, a: 0.96, holes: [ell(EX - 30, EY - 45, 14, 8, -0.7, 0, TAU, 16)], ang: -0.6, sp: 11 }, 8.4, 0.4);
   [[EX + 25, EY - 30, 13], [EX - 22, EY + 30, 10], [EX + 30, EY + 45, 8], [EX - 40, EY - 5, 7]].forEach(([x, y, r], k) =>
-    BLOB(ell(x, y, r, r * 0.8, 0.4, 0, TAU, 16), '#9fbf6e', { dx: 3, dy: 3, a: 0.9, amp: 0.6, sp: 4 }, 8.85 + k * 0.07, 0.06));
+    BLOB(ell(x, y, r, r * 0.8, 0.4, 0, TAU, 16), ['#4fb3ff', '#ff7fae', '#4fb3ff', '#ff7fae'][k], { dx: 3, dy: 3, a: 0.95, amp: 0.6, sp: 4 }, 8.85 + k * 0.07, 0.06));
   // "Ơ kìa, quả trứng nứt ra rồi!": the crack, then pop lines
   CUE.crack = 11.3;
   const crack = [[EX - 66, EY - 4], [EX - 44, EY - 18], [EX - 24, EY + 4], [EX - 2, EY - 20], [EX + 20, EY + 2], [EX + 42, EY - 16], [EX + 64, EY - 6]];
@@ -103,11 +109,12 @@ function buildPage() {
     if (g.near) [-1, 0, 1].forEach((s, j) => PEN(ell(g.x + s * 17, GY - 2, 8, 9, 0, Math.PI, TAU, 10), { w: 1.6, p: 0.8, wob: 0.1 }, t + 0.4 + j * 0.03, 0.03));
     t += 0.24;
   });
-  const DINO = '#8cbf8a', DINO_DK = '#5f9a6b', BELLY = '#e8dfa0';
+  const DINO = '#5cc26a', DINO_DK = '#2f9a5a', BELLY = '#ffe066';
   const nearL = legs.filter(g => g.near).map(g => g.L);
-  legs.filter(g => !g.near).forEach(g => BLOB(g.L, DINO_DK, { dx: 5, dy: 4, a: 0.9, cuts: [body], ang: 0.9, sp: 8 }, 16.35, 0.12));
-  BLOB(body, DINO, { dx: 8, dy: 7, a: 0.92, ang: -0.55, sp: 13 }, 16.5, 0.45);
-  legs.filter(g => g.near).forEach(g => BLOB(g.L, DINO, { dx: 5, dy: 4, a: 0.92, cuts: [body], ang: 0.9, sp: 8 }, 16.95, 0.12));
+  legs.forEach(g => OCC(g.L.map(([x, y]) => [x + 5, y + 4]), 16.35, []));
+  legs.filter(g => !g.near).forEach(g => BLOB(g.L, DINO_DK, { dx: 5, dy: 4, a: 0.95, cuts: [body], ang: 0.9, sp: 8 }, 16.35, 0.12));
+  OCC(body.map(([x, y]) => [x + 8, y + 7]), 16.5, []); BLOB(body, DINO, { dx: 8, dy: 7, a: 0.96, ang: -0.55, sp: 13 }, 16.5, 0.45);
+  legs.filter(g => g.near).forEach(g => BLOB(g.L, DINO, { dx: 5, dy: 4, a: 0.96, cuts: [body], ang: 0.9, sp: 8 }, 16.95, 0.12));
   const belly = ell(BX + 10, BY + 72, 175, 50, -0.03, 0, TAU, 40);
   BLOB(belly, BELLY, { dx: 4, dy: 3, a: 0.85, amp: 1, ang: 0.2, sp: 10 }, 17.1, 0.25);
 
@@ -125,12 +132,12 @@ function buildPage() {
   BLOB(ell(HX + 14, HY - 10, 5, 5, 0, 0, TAU, 12), C.graphite, { dx: 0, dy: 0, a: 0.95, amp: 0.3, sp: 3 }, 20.04, 0.04);
   PEN(bez([HX + 20, HY + 12], [HX + 34, HY + 20], [HX + 48, HY + 16], [HX + 56, HY + 6], 10), { w: 2.0, ta: 0.1, tb: 0.2, p: 0.9 }, 20.1, 0.14);
   circleStroke(HX + 44, HY - 16, 2.5, { w: 1.6, wob: 0 }, 20.26, 0.03);
-  BLOB(neck.poly, DINO, { dx: 7, dy: 6, a: 0.92, cuts: [body, head], ang: -0.9, sp: 11 }, 20.35, 0.32);
-  BLOB(head, DINO, { dx: 6, dy: 5, a: 0.92, holes: [ell(HX + 14, HY - 10, 9, 9, 0, 0, TAU, 14)], ang: -0.6, sp: 9 }, 20.7, 0.14);
+  OCC(neck.poly.map(([x, y]) => [x + 7, y + 6]), 20.35, []); BLOB(neck.poly, DINO, { dx: 7, dy: 6, a: 0.96, amp: 0, cuts: [head], ang: -0.9, sp: 11 }, 20.35, 0.32);
+  OCC(head.map(([x, y]) => [x + 6, y + 5]), 20.7, []); BLOB(head, DINO, { dx: 6, dy: 5, a: 0.96, holes: [ell(HX + 14, HY - 10, 9, 9, 0, 0, TAU, 14)], ang: -0.6, sp: 9 }, 20.7, 0.14);
   // a leafy twig from the tree, in its mouth
   const lf1 = leafParts(HX + 58, HY + 8, -0.35, 70, 18, 0.1), lf2 = leafParts(HX + 58, HY + 8, 0.45, 60, 16, -0.1);
   drawLeaf(lf1, 21.0, 0.3); drawLeaf(lf2, 21.3, 0.28);
-  BLOB(lf1.outline, C.leaf, { dx: 5, dy: 4, a: 0.9, ang: -0.9, sp: 6 }, 21.6, 0.08); BLOB(lf2.outline, C.leaf, { dx: 5, dy: 4, a: 0.9, ang: -0.9, sp: 6 }, 21.68, 0.08);
+  BLOB(lf1.outline, C.leaf, { dx: 5, dy: 4, a: 0.95, ang: -0.9, sp: 6 }, 21.6, 0.08); BLOB(lf2.outline, C.leaf, { dx: 5, dy: 4, a: 0.95, ang: -0.9, sp: 6 }, 21.68, 0.08);
   // "thật dài": a coral measuring arc along the neck
   arrow(bez([905, 400], [975, 340], [1050, 230], [1150, 182], 20), { w: 3.6, head: 18 }, 21.85, 0.4);
 
@@ -140,7 +147,7 @@ function buildPage() {
   OCC(tail.poly, 23.5, ['graph'], false);
   PEN(outside(tail.A, inBody), { w: 2.9, ta: 0.04, tb: 0.04, wob: 0.5 }, 23.55, 0.45);
   PEN(outside(tail.B, inBody), { w: 2.8, ta: 0.04, tb: 0.04, wob: 0.5 }, 24.05, 0.45);
-  BLOB(tail.poly, DINO, { dx: 7, dy: 6, a: 0.92, cuts: [body], ang: 0.5, sp: 11 }, 24.6, 0.3);
+  OCC(tail.poly.map(([x, y]) => [x + 7, y + 6]), 24.6, []); BLOB(tail.poly, DINO, { dx: 7, dy: 6, a: 0.96, amp: 0, ang: 0.5, sp: 11 }, 24.6, 0.3);
   // "giữ thăng bằng": a coral see-saw under the body, tail and neck at either end
   PEN([[BX - 6, GY + 34], [BX + 6, GY + 34]], { layer: 'coral', w: 3, smooth: false }, 25.15, 0.04);
   PEN([[BX - 20, GY + 50], [BX, GY + 22], [BX + 20, GY + 50], [BX - 20, GY + 50]], { layer: 'coral', w: 3.2, smooth: false, ta: 0.02, tb: 0.02 }, 25.2, 0.2);
@@ -152,11 +159,11 @@ function buildPage() {
   // ================= S7 the volcano (28.4–31 s) =================
   CUE.volcano = 28.5;
   const crater = [[1700, 470], [1722, 452], [1750, 462], [1778, 450], [1800, 468]];
-  BLOB(volc, '#a3826a', { dx: 8, dy: 6, a: 0.9, ang: 0.8, sp: 13 }, 28.5, 0.45);
+  BLOB(volc, '#b8683f', { dx: 8, dy: 6, a: 0.95, ang: 0.8, sp: 13 }, 28.5, 0.45);
   const lava = [[1708, 466], [1750, 470], [1795, 466], [1800, 520], [1790, 560], [1778, 520], [1768, 600], [1755, 525], [1738, 570], [1728, 510], [1712, 540]];
   PEN(lava.slice(3, 10), { layer: 'coral', w: 2.4, ta: 0.1, tb: 0.1, wob: 0.3 }, 29.0, 0.25);
-  BLOB(lava, C.orange, { dx: 3, dy: 3, a: 0.9, amp: 1, ang: 1.4, sp: 6 }, 29.25, 0.2);
-  BLOB(ell(1750, 462, 48, 12, 0, 0, TAU, 20), C.red, { dx: 2, dy: 2, a: 0.9, amp: 0.6, sp: 5 }, 29.45, 0.08);
+  BLOB(lava, C.orange, { dx: 3, dy: 3, a: 0.95, amp: 1, ang: 1.4, sp: 6 }, 29.25, 0.2);
+  BLOB(ell(1750, 462, 48, 12, 0, 0, TAU, 20), C.red, { dx: 2, dy: 2, a: 0.95, amp: 0.6, sp: 5 }, 29.45, 0.08);
   [[1745, 400, 26], [1772, 340, 32], [1752, 270, 38], [1800, 210, 30]].forEach(([x, y, r], k) => circleStroke(x, y, r, { layer: 'light', w: 2.0, wob: 0.6, turn: 1.0 }, 29.6 + k * 0.16, 0.14));
   PEN(crater, { w: 2.4, ta: 0.05, tb: 0.05, wob: 0.3 }, 30.3, 0.15);
 
@@ -164,13 +171,14 @@ function buildPage() {
   [[GY + 40, 0.9], [GY + 150, 0.7], [GY + 270, 0.6]].forEach(([y, p], k) => {
     const L = []; for (let j = 0; j <= 14; j++) L.push([60 + j * 128, y + Math.sin(j * 1.1 + k) * 6]);
     PEN(L, { layer: 'light', w: 1.4, p, ta: 0.05, tb: 0.05, wob: 0.6 }, 31.8 + k * 0.15, 0.25); });
+  BLOB([[-500, GY + 8], [2420, GY + 8], [2420, 1600], [-500, 1600]], '#f2c98a', { dx: 0, dy: 0, a: 0.6, amp: 3, ang: 0.2, sp: 40 }, 31.7, 0.5);
   [[120, 860], [1240, 840], [1480, 960], [700, 1000], [1820, 880]].forEach(([x, y], k) => circleStroke(x, y, 7 + k % 3 * 3, { layer: 'light', w: 1.4, wob: 0.3 }, 32.3 + k * 0.04, 0.04));
   const FX = 960, FY = 905, foot = ell(FX, FY, 88, 64, 0.02, 0, TAU, 50, 0.03);
   PEN(foot.slice(5).concat(foot.slice(1, 8)), { w: 2.8, ta: 0.04, tb: 0.06, wob: 0.5 }, 32.6, 0.55);
   const toes = [-2.55, -2.0, -1.15, -0.6].map(a => ell(FX + Math.cos(a) * 112, FY + Math.sin(a) * 84, 18, 14, a, 0, TAU, 18));
   toes.forEach((T, k) => PEN(T, { w: 2.3, ta: 0.05, tb: 0.05, wob: 0.2 }, 33.2 + k * 0.09, 0.08));
-  BLOB(foot, '#c9b08c', { dx: 6, dy: 5, a: 0.85, ang: -0.5, sp: 10 }, 33.6, 0.25);
-  toes.forEach((T, k) => BLOB(T, '#c9b08c', { dx: 3, dy: 3, a: 0.85, amp: 0.6, sp: 5 }, 33.86 + k * 0.03, 0.03));
+  BLOB(foot, '#c99063', { dx: 6, dy: 5, a: 0.85, ang: -0.5, sp: 10 }, 33.6, 0.25);
+  toes.forEach((T, k) => BLOB(T, '#c99063', { dx: 3, dy: 3, a: 0.85, amp: 0.6, sp: 5 }, 33.86 + k * 0.03, 0.03));
   // a child sitting inside it (coral, tiny): the size of the print
   CUE.kid = 34.4;
   circleStroke(FX - 6, FY - 26, 13, { layer: 'coral', w: 2.6, wob: 0.1 }, 34.4, 0.12);
@@ -182,7 +190,7 @@ function buildPage() {
   // ================= S9 the bone in the earth (38.0–40 s) =================
   const bone = boneShape(440, 935, 210, 30, 21);
   PEN(bone, { w: 2.7, ta: 0.03, tb: 0.05, wob: 0.4 }, 38.3, 0.85);
-  BLOB(bone, '#f6efdc', { dx: 5, dy: 4, a: 0.95, ang: -0.3, sp: 8 }, 39.2, 0.3);
+  BLOB(bone, '#fffaf0', { dx: 5, dy: 4, a: 0.95, ang: -0.3, sp: 8 }, 39.2, 0.3);
   PEN([[350, 930], [530, 928]], { w: 1.6, p: 0.6, ta: 0.3, tb: 0.3 }, 39.55, 0.12);
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy], k) => PEN([[440 + sx * 150, 935 + sy * 40], [440 + sx * 172, 935 + sy * 54]], { layer: 'coral', w: 2.8, ta: 0.1, tb: 0.2 }, 39.85 + k * 0.05, 0.06));
 
@@ -193,6 +201,10 @@ function buildPage() {
   BLOB([[u0, 984], [u1, 980], [u1 + 4, 1046], [u0 - 2, 1050]], C.mustard, { dx: 6, dy: 8, a: 0.85, amp: 2, ang: -0.2, sp: 9 }, 44.8, 0.3);
   PEN([[1250, 1064], [1500, 1060], [1250 + title.T.tot, 1066]], { layer: 'coral', w: 4.2, ta: 0.05, tb: 0.2, wob: 0.6 }, 45.15, 0.32);
   CUE.done = 45.5;
+
+  // the pale sky (coloured with the land at 6 s; written here, once every shape in front of it exists)
+  BLOB([[-500, -500], [2420, -500], [2420, GY - 4], [-500, GY - 4]], '#a9dcff', { dx: 0, dy: 0, a: 0.5, amp: 3, ang: -0.3, sp: 40,
+    cuts: [cano, trunk, volc, ell(SX, SY, 50, 50, 0, 0, TAU, 30)] }, 6.0, 0.5);
 
   // ================= camera =================
   // k: d drift · g gesture (quick start, settles) · i push in (accelerating) · c cut · p punch
@@ -220,6 +232,9 @@ function buildPage() {
     { t: 42.7, x: 960, y: 560, z: 1.0, r: 0.0, k: 'g' }];             // pinch out: the whole page
   CAM = CAM.map(k => ({ ...k, t: TM(k.t) }));
   buildReview();
+  // keep every view inside the drawable sheet (X0, Y0, DW, DH): the coloured sky must not show its edge
+  CAM = CAM.map(k => { const a = Math.abs(k.r) * Math.PI / 180, c = Math.cos(a), s_ = Math.sin(a), hw = (960 * c + 540 * s_) / k.z + 6, hh = (540 * c + 960 * s_) / k.z + 6;
+    return { ...k, x: clamp(k.x, X0 + hw, X0 + DW - hw), y: clamp(k.y, Y0 + hh, Y0 + DH - hh) }; });
   CAM.forEach((b, i) => { if (i && (b.k === 'g' || b.k === 'p' || b.k === 'i') && b.t > CAM[i - 1].t) SFX.push({ t: CAM[i - 1].t, type: b.k === 'p' ? 'punch' : 'gesture', d: b.t - CAM[i - 1].t, pan: 0 }); });
   SFX.push({ t: CUE.crack, type: 'crack', d: 0.4, pan: -0.4 }, { t: CUE.volcano + 0.6, type: 'rumble', d: 1.6, pan: 0.5 });
 }
@@ -230,7 +245,7 @@ const TAGS = {
   e03: { en: [520, 330], vi: [522, 380], cam: [700, 480, 1.25] },
   e04: { en: [925, 226], vi: [927, 276], cam: [1030, 320, 1.5] },
   e05: { en: [160, 318], vi: [162, 368], cam: [360, 470, 1.45] },
-  e06: { en: [1600, 860], vi: [1602, 910], cam: [1640, 640, 1.45] },
+  e06: { en: [1458, 600], vi: [1460, 650], cam: [1500, 600, 1.45] },
   e07: { en: [1075, 880], vi: [1077, 930], cam: [1040, 880, 1.65] },
   e08: { en: [600, 930], vi: [602, 980], cam: [500, 920, 1.65] }};
 function buildReview() {
